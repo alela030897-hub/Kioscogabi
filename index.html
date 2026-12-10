@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#e11d48" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Kiosco Gabi — Insumos y Ganancias</title>
+  <title>Kiosco Gabi — Gestión de Insumos y Ganancias</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -15,8 +15,8 @@
       --primary: #e11d48;
       --primary-dark: #be123c;
       --primary-soft: #ffe4e6;
-      --accent-amber: #d97706;
       --accent-emerald: #059669;
+      --accent-amber: #d97706;
       --accent-sky: #0284c7;
       --accent-violet: #7c3aed;
       --text-main: #111827;
@@ -50,7 +50,6 @@
       overflow-x: hidden;
     }
 
-    /* Velo blanco translúcido predeterminado sobre toda la app */
     .app-veil {
       position: fixed;
       inset: 0;
@@ -68,7 +67,6 @@
       padding: 14px 14px 88px;
     }
 
-    /* Banner Kiosco Gabi */
     .banner {
       background: linear-gradient(125deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.95) 55%, rgba(255, 251, 235, 0.95) 100%);
       border: 2px solid rgba(225, 29, 72, 0.22);
@@ -184,7 +182,6 @@
       color: #5b21b6;
     }
 
-    /* KPIs */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -227,7 +224,6 @@
       margin-top: 2px;
     }
 
-    /* Controles y Secciones */
     .toolbar {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
@@ -354,17 +350,6 @@
       color: #111827;
     }
 
-    .product-variants {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 4px 8px;
-      border-radius: 8px;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
     .variant-chips {
       display: flex;
       flex-wrap: wrap;
@@ -437,7 +422,6 @@
       border-radius: 8px;
     }
 
-    /* Tabla de Insumos */
     .table-wrap {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
@@ -465,7 +449,6 @@
       color: #1f2937;
     }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -537,7 +520,6 @@
       margin-bottom: 8px;
     }
 
-    /* Simulador / Estadísticas */
     .sim-period-bar {
       display: flex;
       flex-wrap: wrap;
@@ -609,7 +591,6 @@
       background: #e2e8f0;
     }
 
-    /* Input numérico directo con teclado para cantidades */
     .qty-input {
       width: 68px;
       height: 34px;
@@ -675,7 +656,6 @@
   <div class="app-veil" id="app-veil"></div>
 
   <div class="app-shell">
-    <!-- Banner Principal -->
     <header class="banner">
       <div class="brand-block">
         <div class="brand-badge">KG</div>
@@ -694,7 +674,6 @@
       </div>
     </header>
 
-    <!-- Indicadores Clave -->
     <section class="kpi-grid" aria-label="Resumen de métricas">
       <div class="kpi-card">
         <div class="kpi-label">Productos activos</div>
@@ -718,7 +697,6 @@
       </div>
     </section>
 
-    <!-- Buscador y Pestañas por Sección -->
     <section class="toolbar">
       <div class="search-row">
         <input type="search" class="input search-input" id="search-input" placeholder="Buscar producto, combo, opción (Coca-Cola, Pepsi) o insumo..." />
@@ -727,14 +705,12 @@
       <div class="tabs" id="section-tabs"></div>
     </section>
 
-    <!-- Listado de Productos -->
     <div class="section-header">
       <h2 class="section-title" id="current-section-heading">Todas las secciones</h2>
       <span id="results-counter" style="font-size:13px;font-weight:700;background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:8px;"></span>
     </div>
     <div class="grid-cards" id="products-grid"></div>
 
-    <!-- Tabla de Insumos / Bultos -->
     <div class="section-header" style="margin-top:24px;">
       <h2 class="section-title">📦 Insumos y Bultos (Costo Unitario Automático)</h2>
       <button type="button" class="btn btn-sm btn-emerald" id="btn-add-insumo-inline">+ Cargar Bulto</button>
@@ -1148,7 +1124,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        // Si excede cuota por imagen grande, guarda sin bgImage pesada
         try {
           const lite = { ...state, bgImage: DEFAULT_BG_IMAGE };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(lite));
@@ -1371,13 +1346,6 @@
           state.products = state.products.filter((x) => x.id !== btn.dataset.id);
           saveState();
           renderAll();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
           showToast("Producto eliminado");
         });
       });
@@ -1416,13 +1384,6 @@
           state.supplies = state.supplies.filter((x) => x.id !== btn.dataset.id);
           saveState();
           renderAll();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
           showToast("Insumo eliminado");
         });
       });
@@ -1456,7 +1417,6 @@
       });
     });
 
-    // Modal Producto
     function populateSectionSelect(selected) {
       const sel = document.getElementById("prod-section");
       if (!sel) return;
@@ -1597,18 +1557,10 @@
 
       saveState();
       renderAll();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
       closeModal("modal-producto");
       showToast("Producto guardado");
     });
 
-    // Modal Insumo
     function recalcInsumoForm() {
       const qty = parseFloat(document.getElementById("ins-pack-qty")?.value) || 0;
       const cost = parseFloat(document.getElementById("ins-pack-cost")?.value) || 0;
@@ -1657,18 +1609,10 @@
 
       saveState();
       renderAll();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
       closeModal("modal-insumo");
       showToast("Insumo guardado y costos actualizados");
     });
 
-    // Modal Estadísticas con escritura directa desde teclado en cantidad
     function updateStatsTotals() {
       const days = Math.max(1, parseInt(document.getElementById("sim-custom-days")?.value, 10) || state.simDays || 1);
       state.simDays = days;
@@ -1759,7 +1703,6 @@
         });
       });
 
-      // Escritura directa desde teclado sin perder el foco
       listEl.querySelectorAll(".qty-input").forEach((inp) => {
         inp.addEventListener("input", () => {
           const p = state.products.find((x) => x.id === inp.dataset.id);
@@ -1811,7 +1754,6 @@
       showToast("Cantidades en 0");
     });
 
-    // Modal Fondo
     document.getElementById("btn-open-bg").addEventListener("click", () => openModal("modal-bg"));
 
     document.getElementById("veil-range").addEventListener("input", (e) => {
@@ -1843,7 +1785,6 @@
       showToast("Fondo predeterminado restaurado");
     });
 
-    // Respaldo JSON
     document.getElementById("btn-open-backup").addEventListener("click", () => {
       document.getElementById("backup-textarea").value = JSON.stringify(
         { supplies: state.supplies, products: state.products },
@@ -1882,13 +1823,6 @@
         if (Array.isArray(parsed.products)) state.products = parsed.products;
         saveState();
         renderAll();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
         closeModal("modal-backup");
         showToast("Respaldo restaurado con éxito");
       } catch (err) {
@@ -1896,7 +1830,6 @@
       }
     });
 
-    // Búsqueda
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       saveState();
@@ -1912,7 +1845,6 @@
       renderSupplies();
     });
 
-    // Inicialización
     document.getElementById("search-input").value = state.searchQuery || "";
     renderAll();
 
@@ -1921,7 +1853,6 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-
   </script>
 </body>
 </html>
