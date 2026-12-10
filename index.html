@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Kiosco Gabi — Insumos y Ganancias</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg-image: url('./fondo.jpg');
+      --veil-opacity: 0.86;
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --primary-soft: #ffe4e6;
+      --accent-amber: #d97706;
+      --accent-emerald: #059669;
+      --accent-sky: #0284c7;
+      --accent-violet: #7c3aed;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-soft: rgba(17, 24, 39, 0.11);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.08);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #ffffff;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Velo blanco translúcido predeterminado sobre toda la app */
+    .app-veil {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, var(--veil-opacity));
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.2s ease;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 88px;
+    }
+
+    /* Banner Kiosco Gabi */
+    .banner {
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.95) 55%, rgba(255, 251, 235, 0.95) 100%);
+      border: 2px solid rgba(225, 29, 72, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #e11d48 0%, #fb7185 50%, #f59e0b 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #111827;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .btn-amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .btn-sky {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #075985;
+    }
+
+    .btn-violet {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      border-left: 5px solid var(--primary);
+    }
+
+    .kpi-card:nth-child(2) { border-left-color: var(--accent-emerald); }
+    .kpi-card:nth-child(3) { border-left-color: var(--accent-amber); }
+    .kpi-card:nth-child(4) { border-left-color: var(--accent-sky); }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 3px;
+      color: #111827;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Controles y Secciones */
+    .toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #111827;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      background: #ffffff;
+      color: #1f2937;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 4px solid var(--primary);
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .section-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffe4e6;
+      color: #9f1239;
+      display: inline-block;
+    }
+
+    .product-name {
+      margin: 6px 0 2px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .product-variants {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .variant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .v-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .v-chip.selected {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .recipe-box {
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+    }
+
+    .price-box-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .price-box-val {
+      font-size: 14px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .val-cost { color: #374151; }
+    .val-sale { color: var(--primary-dark); }
+    .val-profit { color: var(--accent-emerald); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Tabla de Insumos */
+    .table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #1f2937;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      border: 1px solid #e5e7eb;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #374151;
+    }
+
+    .ing-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 36px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    /* Simulador / Estadísticas */
+    .sim-period-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .sim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sim-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+    }
+
+    .sim-item-info {
+      flex: 1 1 200px;
+    }
+
+    .sim-item-name {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .sim-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.94);
+      background: #e2e8f0;
+    }
+
+    /* Input numérico directo con teclado para cantidades */
+    .qty-input {
+      width: 68px;
+      height: 34px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      border: 2px solid #94a3b8;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 2px 4px;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+    }
+
+    .sim-totals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-veil" id="app-veil"></div>
+
+  <div class="app-shell">
+    <!-- Banner Principal -->
+    <header class="banner">
+      <div class="brand-block">
+        <div class="brand-badge">KG</div>
+        <div>
+          <h1 class="brand-title"><span>Kiosco Gabi</span></h1>
+          <p class="brand-subtitle">Insumos, combos, opciones de bebida y ganancias por sección</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="btn-open-product">+ Nuevo Producto</button>
+        <button type="button" class="btn btn-emerald" id="btn-open-insumo">+ Insumo / Bulto</button>
+        <button type="button" class="btn btn-violet" id="btn-open-stats">📊 Estadísticas</button>
+        <button type="button" class="btn btn-sky" id="btn-open-bg">🖼️ Fondo</button>
+        <button type="button" class="btn btn-amber" id="btn-open-backup">💾 Respaldo</button>
+      </div>
+    </header>
+
+    <!-- Indicadores Clave -->
+    <section class="kpi-grid" aria-label="Resumen de métricas">
+      <div class="kpi-card">
+        <div class="kpi-label">Productos activos</div>
+        <div class="kpi-value" id="kpi-products-count">0</div>
+        <div class="kpi-sub" id="kpi-sections-sub">7 secciones de kiosco</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ganancia prom. unitaria</div>
+        <div class="kpi-value" id="kpi-avg-profit">$0</div>
+        <div class="kpi-sub">Sobre precio de venta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Margen promedio</div>
+        <div class="kpi-value" id="kpi-avg-margin">0%</div>
+        <div class="kpi-sub">Ganancia / Venta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Insumos cargados</div>
+        <div class="kpi-value" id="kpi-supplies-count">0</div>
+        <div class="kpi-sub">Con costo unitario automático</div>
+      </div>
+    </section>
+
+    <!-- Buscador y Pestañas por Sección -->
+    <section class="toolbar">
+      <div class="search-row">
+        <input type="search" class="input search-input" id="search-input" placeholder="Buscar producto, combo, opción (Coca-Cola, Pepsi) o insumo..." />
+        <button type="button" class="btn btn-sm" id="btn-clear-search">Limpiar</button>
+      </div>
+      <div class="tabs" id="section-tabs"></div>
+    </section>
+
+    <!-- Listado de Productos -->
+    <div class="section-header">
+      <h2 class="section-title" id="current-section-heading">Todas las secciones</h2>
+      <span id="results-counter" style="font-size:13px;font-weight:700;background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:8px;"></span>
+    </div>
+    <div class="grid-cards" id="products-grid"></div>
+
+    <!-- Tabla de Insumos / Bultos -->
+    <div class="section-header" style="margin-top:24px;">
+      <h2 class="section-title">📦 Insumos y Bultos (Costo Unitario Automático)</h2>
+      <button type="button" class="btn btn-sm btn-emerald" id="btn-add-insumo-inline">+ Cargar Bulto</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Insumo / Bulto</th>
+            <th>Unidades</th>
+            <th>Costo Bulto</th>
+            <th>Costo Unitario</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="supplies-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Producto / Combo -->
+  <div class="modal-backdrop" id="modal-producto">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-producto-title">Nuevo Producto / Combo</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-producto">✕</button>
+      </div>
+      <form id="form-producto">
+        <input type="hidden" id="prod-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="prod-name">Nombre del producto o combo</label>
+            <input type="text" class="input" id="prod-name" required placeholder="Ej: Combo Pancho + Gaseosa" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-section">Sección</label>
+            <select class="select" id="prod-section"></select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="prod-variants">Opciones / Variantes (entre paréntesis)</label>
+            <input type="text" class="input" id="prod-variants" placeholder="Ej: Coca-Cola, Pepsi" />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-sm btn-sky" id="preset-coca-pepsi">+ Coca-Cola, Pepsi</button>
+              <button type="button" class="btn btn-sm" id="preset-coca-pepsi-sprite">+ Coca-Cola, Pepsi, Sprite</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-price">Precio de venta ($)</label>
+            <input type="number" step="1" min="0" class="input" id="prod-price" required placeholder="0" />
+            <div style="display:flex;gap:6px;margin-top:4px;">
+              <button type="button" class="btn btn-sm" id="btn-round-50">Redondear $50</button>
+              <button type="button" class="btn btn-sm" id="btn-round-100">Redondear $100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="form-label">Insumos que componen este producto o combo</label>
+            <button type="button" class="btn btn-sm btn-emerald" id="btn-add-ing-row">+ Agregar insumo</button>
+          </div>
+          <div id="ingredients-container"></div>
+        </div>
+
+        <div class="recipe-box" style="margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>Costo calculado: <strong id="calc-prod-cost">$0</strong></span>
+          <span>Ganancia neta: <strong id="calc-prod-profit" style="color:#059669;">$0</strong></span>
+          <span>Margen: <strong id="calc-prod-margin">0%</strong></span>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" data-close="modal-producto">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Insumo / Bulto -->
+  <div class="modal-backdrop" id="modal-insumo">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-insumo-title">Cargar Insumo / Bulto</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-insumo">✕</button>
+      </div>
+      <form id="form-insumo">
+        <input type="hidden" id="ins-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="ins-name">Nombre del insumo</label>
+            <input type="text" class="input" id="ins-name" required placeholder="Ej: Salchichas pack x12" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ins-pack-qty">Unidades por bulto</label>
+            <input type="number" step="any" min="0.01" class="input" id="ins-pack-qty" required placeholder="12" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ins-pack-cost">Costo total del bulto ($)</label>
+            <input type="number" step="any" min="0" class="input" id="ins-pack-cost" required placeholder="4800" />
+          </div>
+        </div>
+        <div class="recipe-box" style="margin-bottom:14px;">
+          Costo unitario estimado: <strong id="calc-ins-unit">$0</strong>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" data-close="modal-insumo">Cancelar</button>
+          <button type="submit" class="btn btn-emerald">Guardar Insumo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Estadísticas / Simulador de Ventas -->
+  <div class="modal-backdrop" id="modal-stats">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">📊 Estadísticas y Simulador de Ventas</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-stats">✕</button>
+      </div>
+
+      <div class="sim-period-bar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="sim-period-buttons">
+          <button type="button" class="btn btn-sm btn-primary" data-days="1">1 Día</button>
+          <button type="button" class="btn btn-sm" data-days="7">7 Días</button>
+          <button type="button" class="btn btn-sm" data-days="26">Mes (26d)</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <label for="sim-custom-days" style="font-size:12px;font-weight:700;">Días:</label>
+          <input type="number" min="1" max="365" class="input" id="sim-custom-days" value="1" style="width:74px;padding:6px 8px;" />
+          <button type="button" class="btn btn-sm btn-amber" id="btn-sim-zero">Poner en 0</button>
+        </div>
+      </div>
+
+      <div id="sim-items-list" class="sim-list"></div>
+
+      <div class="sim-totals">
+        <div>
+          <div class="kpi-label">Unidades vendidas</div>
+          <div class="kpi-value" id="sim-total-units">0</div>
+        </div>
+        <div>
+          <div class="kpi-label">Ingreso bruto</div>
+          <div class="kpi-value" id="sim-total-revenue">$0</div>
+        </div>
+        <div>
+          <div class="kpi-label">Costo insumos</div>
+          <div class="kpi-value" id="sim-total-cost">$0</div>
+        </div>
+        <div>
+          <div class="kpi-label" id="sim-profit-label">Ganancia neta (1 día)</div>
+          <div class="kpi-value" style="color:#059669;" id="sim-total-profit">$0</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" data-close="modal-stats">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Fondo -->
+  <div class="modal-backdrop" id="modal-bg">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">🖼️ Fondo Predeterminado y Velo</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-bg">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        La imagen del kiosco ya queda cargada de forma predeterminada sobre fondo blanco. Podés ajustar la transparencia del velo o elegir otra foto.
+      </p>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label" for="veil-range">Claridad / opacidad del velo blanco (<span id="veil-val">86%</span>)</label>
+        <input type="range" id="veil-range" min="45" max="96" value="86" />
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label" for="bg-file-input">Subir otra imagen de fondo (opcional)</label>
+        <input type="file" accept="image/*" class="input" id="bg-file-input" />
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-amber" id="btn-reset-bg">Restaurar fondo predeterminado</button>
+        <button type="button" class="btn btn-primary" data-close="modal-bg">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Respaldo JSON -->
+  <div class="modal-backdrop" id="modal-backup">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">💾 Respaldo y Exportación (JSON)</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-backup">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+        Guardá una copia de seguridad de todos tus insumos, combos y precios, o pegá un respaldo anterior para restaurar.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn btn-sm btn-emerald" id="btn-download-json">Descargar .json</button>
+        <button type="button" class="btn btn-sm btn-sky" id="btn-copy-json">Copiar JSON</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-import-json">Restaurar desde texto</button>
+      </div>
+      <textarea class="textarea" id="backup-textarea" rows="8" placeholder="Aquí aparece o se pega el JSON de respaldo..."></textarea>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "kiosco_gabi_state_v1";
+    const DEFAULT_BG_IMAGE = "./fondo.jpg";
+
+    const SECTIONS = [
+      "Galletitas",
+      "Caramelos y chicles",
+      "Alfajores",
+      "Panchos",
+      "Sánguche de milanesas",
+      "Hamburguesas",
+      "Snacks"
+    ];
+
+    const DEFAULT_SUPPLIES = [
+      { id: "ins-salchicha-12", name: "Salchichas pack x12", packQty: 12, packCost: 4800 },
+      { id: "ins-pan-pancho-6", name: "Pan de pancho bolsa x6", packQty: 6, packCost: 2100 },
+      { id: "ins-papas-pay", name: "Papas pay bolsa 500g (rinde ~25)", packQty: 25, packCost: 3500 },
+      { id: "ins-gaseosa-500-6", name: "Gaseosa 500ml (Coca-Cola / Pepsi) pack x6", packQty: 6, packCost: 5400 },
+      { id: "ins-gaseosa-lata-6", name: "Gaseosa Lata 354ml (Coca-Cola / Pepsi) pack x6", packQty: 6, packCost: 4800 },
+      { id: "ins-alfajor-24", name: "Alfajores caja x24", packQty: 24, packCost: 14400 },
+      { id: "ins-galletitas-12", name: "Galletitas paquete x12", packQty: 12, packCost: 8400 },
+      { id: "ins-caramelos-100", name: "Caramelos bolsa x100", packQty: 100, packCost: 4500 },
+      { id: "ins-chicles-50", name: "Chicles display x50", packQty: 50, packCost: 5000 },
+      { id: "ins-pan-mila", name: "Pan de sánguche / flauta unidad", packQty: 1, packCost: 450 },
+      { id: "ins-mila-carne", name: "Milanesa de carne unidad", packQty: 1, packCost: 1900 },
+      { id: "ins-medallon-hamb", name: "Medallón hamburguesa unidad", packQty: 1, packCost: 1350 },
+      { id: "ins-pan-hamb-6", name: "Pan de hamburguesa bolsa x6", packQty: 6, packCost: 2700 },
+      { id: "ins-snack-12", name: "Snacks / Papas fritas pack x12", packQty: 12, packCost: 9600 }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "prod-combo-pancho-gaseosa",
+        name: "Combo Pancho + Gaseosa",
+        section: "Panchos",
+        variants: ["Coca-Cola", "Pepsi"],
+        selectedVariant: "Coca-Cola",
+        price: 2600,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-salchicha-12", qty: 1 },
+          { supplyId: "ins-pan-pancho-6", qty: 1 },
+          { supplyId: "ins-papas-pay", qty: 1 },
+          { supplyId: "ins-gaseosa-500-6", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-combo-2-panchos-gaseosa",
+        name: "Combo 2 Panchos + Gaseosa",
+        section: "Panchos",
+        variants: ["Coca-Cola", "Pepsi"],
+        selectedVariant: "Coca-Cola",
+        price: 4200,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-salchicha-12", qty: 2 },
+          { supplyId: "ins-pan-pancho-6", qty: 2 },
+          { supplyId: "ins-papas-pay", qty: 2 },
+          { supplyId: "ins-gaseosa-500-6", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-pancho-simple",
+        name: "Pancho con papas pay",
+        section: "Panchos",
+        variants: [],
+        selectedVariant: "",
+        price: 1500,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-salchicha-12", qty: 1 },
+          { supplyId: "ins-pan-pancho-6", qty: 1 },
+          { supplyId: "ins-papas-pay", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-alfajor",
+        name: "Alfajor simple",
+        section: "Alfajores",
+        variants: [],
+        selectedVariant: "",
+        price: 1000,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-alfajor-24", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-galletitas",
+        name: "Paquete de galletitas",
+        section: "Galletitas",
+        variants: [],
+        selectedVariant: "",
+        price: 1100,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-galletitas-12", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-caramelos-5",
+        name: "5 Caramelos surtidos",
+        section: "Caramelos y chicles",
+        variants: [],
+        selectedVariant: "",
+        price: 500,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-caramelos-100", qty: 5 }
+        ]
+      },
+      {
+        id: "prod-chicle-2",
+        name: "2 Chicles globo",
+        section: "Caramelos y chicles",
+        variants: [],
+        selectedVariant: "",
+        price: 400,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-chicles-50", qty: 2 }
+        ]
+      },
+      {
+        id: "prod-mila-gaseosa",
+        name: "Sánguche de milanesa + Gaseosa",
+        section: "Sánguche de milanesas",
+        variants: ["Coca-Cola", "Pepsi"],
+        selectedVariant: "Coca-Cola",
+        price: 4800,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-pan-mila", qty: 1 },
+          { supplyId: "ins-mila-carne", qty: 1 },
+          { supplyId: "ins-gaseosa-500-6", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-hamb-gaseosa",
+        name: "Hamburguesa + Gaseosa",
+        section: "Hamburguesas",
+        variants: ["Coca-Cola", "Pepsi"],
+        selectedVariant: "Coca-Cola",
+        price: 3900,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-pan-hamb-6", qty: 1 },
+          { supplyId: "ins-medallon-hamb", qty: 1 },
+          { supplyId: "ins-gaseosa-500-6", qty: 1 }
+        ]
+      },
+      {
+        id: "prod-snack",
+        name: "Snack / Papas fritas",
+        section: "Snacks",
+        variants: [],
+        selectedVariant: "",
+        price: 1300,
+        simQty: 0,
+        ingredients: [
+          { supplyId: "ins-snack-12", qty: 1 }
+        ]
+      }
+    ];
+
+    function createInitialState() {
+      return {
+        supplies: DEFAULT_SUPPLIES,
+        products: DEFAULT_PRODUCTS,
+        bgImage: DEFAULT_BG_IMAGE,
+        veilOpacity: 0.86,
+        activeSection: "Todas",
+        searchQuery: "",
+        simDays: 1
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          supplies: Array.isArray(parsed.supplies) && parsed.supplies.length ? parsed.supplies : base.supplies,
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : base.products,
+          bgImage: parsed.bgImage || DEFAULT_BG_IMAGE,
+          veilOpacity: typeof parsed.veilOpacity === "number" ? parsed.veilOpacity : 0.86,
+          activeSection: parsed.activeSection || "Todas",
+          searchQuery: parsed.searchQuery || "",
+          simDays: typeof parsed.simDays === "number" && parsed.simDays > 0 ? parsed.simDays : 1
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Si excede cuota por imagen grande, guarda sin bgImage pesada
+        try {
+          const lite = { ...state, bgImage: DEFAULT_BG_IMAGE };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lite));
+        } catch (_) {}
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function fmtMoney(n) {
+      const val = Number.isFinite(n) ? n : 0;
+      return "$" + Math.round(val).toLocaleString("es-AR");
+    }
+
+    function applyBackgroundAndVeil() {
+      const imgUrl = state.bgImage || DEFAULT_BG_IMAGE;
+      document.body.style.backgroundImage = imgUrl ? `url("${imgUrl}")` : "none";
+      document.documentElement.style.setProperty("--veil-opacity", String(state.veilOpacity));
+      const range = document.getElementById("veil-range");
+      const label = document.getElementById("veil-val");
+      if (range) range.value = String(Math.round(state.veilOpacity * 100));
+      if (label) label.textContent = `${Math.round(state.veilOpacity * 100)}%`;
+    }
+
+    function getUnitCost(supply) {
+      const qty = parseFloat(supply.packQty);
+      const cost = parseFloat(supply.packCost);
+      if (!qty || qty <= 0) return 0;
+      return cost / qty;
+    }
+
+    function getProductMetrics(product) {
+      let cost = 0;
+      (product.ingredients || []).forEach((ing) => {
+        const sup = state.supplies.find((s) => s.id === ing.supplyId);
+        if (sup) {
+          cost += getUnitCost(sup) * (parseFloat(ing.qty) || 0);
+        }
+      });
+      const price = parseFloat(product.price) || 0;
+      const profit = price - cost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      return { cost, price, profit, margin };
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("section-tabs");
+      if (!tabsEl) return;
+      const allTabs = ["Todas", ...SECTIONS];
+      tabsEl.innerHTML = allTabs
+        .map((sec) => {
+          const active = state.activeSection === sec ? "active" : "";
+          return `<button type="button" class="tab-btn ${active}" data-section="${sec}">${sec}</button>`;
+        })
+        .join("");
+
+      tabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeSection = btn.dataset.section;
+          saveState();
+          renderTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderKPIs() {
+      const prods = state.products;
+      const countEl = document.getElementById("kpi-products-count");
+      const avgProfitEl = document.getElementById("kpi-avg-profit");
+      const avgMarginEl = document.getElementById("kpi-avg-margin");
+      const supCountEl = document.getElementById("kpi-supplies-count");
+
+      if (countEl) countEl.textContent = String(prods.length);
+      if (supCountEl) supCountEl.textContent = String(state.supplies.length);
+
+      if (!prods.length) {
+        if (avgProfitEl) avgProfitEl.textContent = "$0";
+        if (avgMarginEl) avgMarginEl.textContent = "0%";
+        return;
+      }
+
+      let sumProfit = 0;
+      let sumMargin = 0;
+      prods.forEach((p) => {
+        const m = getProductMetrics(p);
+        sumProfit += m.profit;
+        sumMargin += m.margin;
+      });
+      if (avgProfitEl) avgProfitEl.textContent = fmtMoney(sumProfit / prods.length);
+      if (avgMarginEl) avgMarginEl.textContent = `${(sumMargin / prods.length).toFixed(1)}%`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const heading = document.getElementById("current-section-heading");
+      const counter = document.getElementById("results-counter");
+      if (!grid) return;
+
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const filtered = state.products.filter((p) => {
+        const matchSec = state.activeSection === "Todas" || p.section === state.activeSection;
+        if (!matchSec) return false;
+        if (!q) return true;
+        const vText = (p.variants || []).join(" ").toLowerCase();
+        return (
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.section || "").toLowerCase().includes(q) ||
+          vText.includes(q)
+        );
+      });
+
+      if (heading) {
+        heading.textContent = state.activeSection === "Todas" ? "Todas las secciones" : state.activeSection;
+      }
+      if (counter) {
+        counter.textContent = `${filtered.length} producto(s)`;
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="product-card"><p style="margin:0;color:var(--text-muted);">No hay productos que coincidan con el filtro.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const m = getProductMetrics(p);
+          const variants = Array.isArray(p.variants) ? p.variants.filter(Boolean) : [];
+          const variantsParen = variants.length ? ` (${variants.join(" / ")})` : "";
+          const chipsHtml = variants.length
+            ? `<div class="variant-chips">${variants
+                .map((v) => {
+                  const sel = (p.selectedVariant || variants[0]) === v ? "selected" : "";
+                  return `<button type="button" class="v-chip ${sel}" data-prod-id="${p.id}" data-variant="${v}">${v}</button>`;
+                })
+                .join("")}</div>`
+            : "";
+
+          const ingSummary = (p.ingredients || [])
+            .map((ing) => {
+              const sup = state.supplies.find((s) => s.id === ing.supplyId);
+              return sup ? `${sup.name} ×${ing.qty}` : null;
+            })
+            .filter(Boolean)
+            .join(" • ");
+
+          return `
+            <article class="product-card">
+              <div>
+                <div class="product-top">
+                  <span class="section-pill">${p.section}</span>
+                  <span style="font-size:12px;font-weight:800;color:#059669;">Margen ${m.margin.toFixed(0)}%</span>
+                </div>
+                <h3 class="product-name">${p.name}${variantsParen ? `<span style="color:#0284c7;font-weight:800;">${variantsParen}</span>` : ""}</h3>
+                ${chipsHtml}
+                <div class="recipe-box" style="margin-top:8px;">
+                  ${ingSummary || "Sin insumos asignados"}
+                </div>
+              </div>
+
+              <div>
+                <div class="price-row" style="margin-bottom:8px;">
+                  <div>
+                    <div class="price-box-label">Costo</div>
+                    <div class="price-box-val val-cost">${fmtMoney(m.cost)}</div>
+                  </div>
+                  <div>
+                    <div class="price-box-label">Venta</div>
+                    <div class="price-box-val val-sale">${fmtMoney(m.price)}</div>
+                  </div>
+                  <div>
+                    <div class="price-box-label">Ganancia</div>
+                    <div class="price-box-val val-profit">${fmtMoney(m.profit)}</div>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-sm btn-emerald btn-quick-add" data-id="${p.id}">+1 Estadística</button>
+                  <button type="button" class="btn btn-sm btn-sky btn-edit-prod" data-id="${p.id}">Editar</button>
+                  <button type="button" class="btn btn-sm btn-del-prod" data-id="${p.id}">Borrar</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".v-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const prod = state.products.find((x) => x.id === chip.dataset.prodId);
+          if (!prod) return;
+          prod.selectedVariant = chip.dataset.variant;
+          saveState();
+          renderProducts();
+        });
+      });
+
+      grid.querySelectorAll(".btn-quick-add").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prod = state.products.find((x) => x.id === btn.dataset.id);
+          if (!prod) return;
+          prod.simQty = (parseInt(prod.simQty, 10) || 0) + 1;
+          saveState();
+          showToast(`+1 ${prod.name} en Estadísticas`);
+        });
+      });
+
+      grid.querySelectorAll(".btn-edit-prod").forEach((btn) => {
+        btn.addEventListener("click", () => openProductModal(btn.dataset.id));
+      });
+
+      grid.querySelectorAll(".btn-del-prod").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.products = state.products.filter((x) => x.id !== btn.dataset.id);
+          saveState();
+          renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+          showToast("Producto eliminado");
+        });
+      });
+    }
+
+    function renderSupplies() {
+      const tbody = document.getElementById("supplies-tbody");
+      if (!tbody) return;
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const list = state.supplies.filter((s) => !q || s.name.toLowerCase().includes(q));
+
+      tbody.innerHTML = list
+        .map((s) => {
+          const unit = getUnitCost(s);
+          return `
+            <tr>
+              <td><strong>${s.name}</strong></td>
+              <td>${s.packQty}</td>
+              <td>${fmtMoney(s.packCost)}</td>
+              <td><strong style="color:#059669;">${fmtMoney(unit)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-sky btn-edit-ins" data-id="${s.id}">Editar</button>
+                <button type="button" class="btn btn-sm btn-del-ins" data-id="${s.id}">Borrar</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tbody.querySelectorAll(".btn-edit-ins").forEach((btn) => {
+        btn.addEventListener("click", () => openInsumoModal(btn.dataset.id));
+      });
+
+      tbody.querySelectorAll(".btn-del-ins").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.supplies = state.supplies.filter((x) => x.id !== btn.dataset.id);
+          saveState();
+          renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+          showToast("Insumo eliminado");
+        });
+      });
+    }
+
+    function renderAll() {
+      applyBackgroundAndVeil();
+      renderTabs();
+      renderKPIs();
+      renderProducts();
+      renderSupplies();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // Modal Producto
+    function populateSectionSelect(selected) {
+      const sel = document.getElementById("prod-section");
+      if (!sel) return;
+      sel.innerHTML = SECTIONS.map((s) => `<option value="${s}" ${s === selected ? "selected" : ""}>${s}</option>`).join("");
+    }
+
+    function addIngredientRow(supplyId = "", qty = 1) {
+      const container = document.getElementById("ingredients-container");
+      if (!container) return;
+      const row = document.createElement("div");
+      row.className = "ing-row";
+      const optionsHtml = state.supplies
+        .map((s) => `<option value="${s.id}" ${s.id === supplyId ? "selected" : ""}>${s.name} (${fmtMoney(getUnitCost(s))}/u)</option>`)
+        .join("");
+
+      row.innerHTML = `
+        <select class="select ing-select">${optionsHtml}</select>
+        <input type="number" step="any" min="0" class="input ing-qty" value="${qty}" />
+        <button type="button" class="btn btn-sm ing-remove">✕</button>
+      `;
+      row.querySelector(".ing-select").addEventListener("change", recalcProductForm);
+      row.querySelector(".ing-qty").addEventListener("input", recalcProductForm);
+      row.querySelector(".ing-remove").addEventListener("click", () => {
+        row.remove();
+        recalcProductForm();
+      });
+      container.appendChild(row);
+      recalcProductForm();
+    }
+
+    function recalcProductForm() {
+      let cost = 0;
+      document.querySelectorAll("#ingredients-container .ing-row").forEach((row) => {
+        const supId = row.querySelector(".ing-select")?.value;
+        const qty = parseFloat(row.querySelector(".ing-qty")?.value) || 0;
+        const sup = state.supplies.find((s) => s.id === supId);
+        if (sup) cost += getUnitCost(sup) * qty;
+      });
+      const price = parseFloat(document.getElementById("prod-price")?.value) || 0;
+      const profit = price - cost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+
+      document.getElementById("calc-prod-cost").textContent = fmtMoney(cost);
+      document.getElementById("calc-prod-profit").textContent = fmtMoney(profit);
+      document.getElementById("calc-prod-margin").textContent = `${margin.toFixed(1)}%`;
+    }
+
+    function openProductModal(prodId = null) {
+      const form = document.getElementById("form-producto");
+      form.reset();
+      document.getElementById("ingredients-container").innerHTML = "";
+      const defaultSec = state.activeSection !== "Todas" ? state.activeSection : SECTIONS[0];
+      populateSectionSelect(defaultSec);
+
+      if (prodId) {
+        const p = state.products.find((x) => x.id === prodId);
+        if (!p) return;
+        document.getElementById("modal-producto-title").textContent = "Editar Producto / Combo";
+        document.getElementById("prod-id").value = p.id;
+        document.getElementById("prod-name").value = p.name;
+        populateSectionSelect(p.section);
+        document.getElementById("prod-variants").value = (p.variants || []).join(", ");
+        document.getElementById("prod-price").value = p.price;
+        if (Array.isArray(p.ingredients) && p.ingredients.length) {
+          p.ingredients.forEach((ing) => addIngredientRow(ing.supplyId, ing.qty));
+        } else {
+          addIngredientRow(state.supplies[0]?.id || "", 1);
+        }
+      } else {
+        document.getElementById("modal-producto-title").textContent = "Nuevo Producto / Combo";
+        document.getElementById("prod-id").value = "";
+        addIngredientRow(state.supplies[0]?.id || "", 1);
+      }
+      recalcProductForm();
+      openModal("modal-producto");
+    }
+
+    document.getElementById("btn-open-product").addEventListener("click", () => openProductModal(null));
+    document.getElementById("btn-add-ing-row").addEventListener("click", () => addIngredientRow(state.supplies[0]?.id || "", 1));
+    document.getElementById("prod-price").addEventListener("input", recalcProductForm);
+
+    document.getElementById("preset-coca-pepsi").addEventListener("click", () => {
+      document.getElementById("prod-variants").value = "Coca-Cola, Pepsi";
+    });
+    document.getElementById("preset-coca-pepsi-sprite").addEventListener("click", () => {
+      document.getElementById("prod-variants").value = "Coca-Cola, Pepsi, Sprite";
+    });
+
+    document.getElementById("btn-round-50").addEventListener("click", () => {
+      const inp = document.getElementById("prod-price");
+      const v = parseFloat(inp.value) || 0;
+      inp.value = String(Math.ceil(v / 50) * 50);
+      recalcProductForm();
+    });
+    document.getElementById("btn-round-100").addEventListener("click", () => {
+      const inp = document.getElementById("prod-price");
+      const v = parseFloat(inp.value) || 0;
+      inp.value = String(Math.ceil(v / 100) * 100);
+      recalcProductForm();
+    });
+
+    document.getElementById("form-producto").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("prod-id").value || ("prod-" + Date.now());
+      const name = document.getElementById("prod-name").value.trim();
+      const section = document.getElementById("prod-section").value;
+      const variants = document
+        .getElementById("prod-variants")
+        .value.split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const price = parseFloat(document.getElementById("prod-price").value) || 0;
+
+      const ingredients = [];
+      document.querySelectorAll("#ingredients-container .ing-row").forEach((row) => {
+        const supplyId = row.querySelector(".ing-select")?.value;
+        const qty = parseFloat(row.querySelector(".ing-qty")?.value) || 0;
+        if (supplyId && qty > 0) ingredients.push({ supplyId, qty });
+      });
+
+      const existing = state.products.find((x) => x.id === id);
+      const newObj = {
+        id,
+        name,
+        section,
+        variants,
+        selectedVariant: variants.includes(existing?.selectedVariant) ? existing.selectedVariant : (variants[0] || ""),
+        price,
+        simQty: existing ? (parseInt(existing.simQty, 10) || 0) : 0,
+        ingredients
+      };
+
+      if (existing) {
+        state.products = state.products.map((x) => (x.id === id ? newObj : x));
+      } else {
+        state.products.unshift(newObj);
+      }
+
+      saveState();
+      renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+      closeModal("modal-producto");
+      showToast("Producto guardado");
+    });
+
+    // Modal Insumo
+    function recalcInsumoForm() {
+      const qty = parseFloat(document.getElementById("ins-pack-qty")?.value) || 0;
+      const cost = parseFloat(document.getElementById("ins-pack-cost")?.value) || 0;
+      const unit = qty > 0 ? cost / qty : 0;
+      document.getElementById("calc-ins-unit").textContent = fmtMoney(unit);
+    }
+
+    function openInsumoModal(insId = null) {
+      const form = document.getElementById("form-insumo");
+      form.reset();
+      if (insId) {
+        const s = state.supplies.find((x) => x.id === insId);
+        if (!s) return;
+        document.getElementById("modal-insumo-title").textContent = "Editar Insumo / Bulto";
+        document.getElementById("ins-id").value = s.id;
+        document.getElementById("ins-name").value = s.name;
+        document.getElementById("ins-pack-qty").value = s.packQty;
+        document.getElementById("ins-pack-cost").value = s.packCost;
+      } else {
+        document.getElementById("modal-insumo-title").textContent = "Cargar Insumo / Bulto";
+        document.getElementById("ins-id").value = "";
+      }
+      recalcInsumoForm();
+      openModal("modal-insumo");
+    }
+
+    document.getElementById("btn-open-insumo").addEventListener("click", () => openInsumoModal(null));
+    document.getElementById("btn-add-insumo-inline").addEventListener("click", () => openInsumoModal(null));
+    document.getElementById("ins-pack-qty").addEventListener("input", recalcInsumoForm);
+    document.getElementById("ins-pack-cost").addEventListener("input", recalcInsumoForm);
+
+    document.getElementById("form-insumo").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("ins-id").value || ("ins-" + Date.now());
+      const name = document.getElementById("ins-name").value.trim();
+      const packQty = parseFloat(document.getElementById("ins-pack-qty").value) || 1;
+      const packCost = parseFloat(document.getElementById("ins-pack-cost").value) || 0;
+
+      const obj = { id, name, packQty, packCost };
+      const exists = state.supplies.some((x) => x.id === id);
+      if (exists) {
+        state.supplies = state.supplies.map((x) => (x.id === id ? obj : x));
+      } else {
+        state.supplies.push(obj);
+      }
+
+      saveState();
+      renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+      closeModal("modal-insumo");
+      showToast("Insumo guardado y costos actualizados");
+    });
+
+    // Modal Estadísticas con escritura directa desde teclado en cantidad
+    function updateStatsTotals() {
+      const days = Math.max(1, parseInt(document.getElementById("sim-custom-days")?.value, 10) || state.simDays || 1);
+      state.simDays = days;
+
+      let dailyUnits = 0;
+      let dailyRevenue = 0;
+      let dailyCost = 0;
+
+      state.products.forEach((p) => {
+        const qty = Math.max(0, parseInt(p.simQty, 10) || 0);
+        const m = getProductMetrics(p);
+        dailyUnits += qty;
+        dailyRevenue += m.price * qty;
+        dailyCost += m.cost * qty;
+      });
+
+      const totalUnits = dailyUnits * days;
+      const totalRevenue = dailyRevenue * days;
+      const totalCost = dailyCost * days;
+      const totalProfit = totalRevenue - totalCost;
+
+      document.getElementById("sim-total-units").textContent = String(totalUnits);
+      document.getElementById("sim-total-revenue").textContent = fmtMoney(totalRevenue);
+      document.getElementById("sim-total-cost").textContent = fmtMoney(totalCost);
+      document.getElementById("sim-profit-label").textContent =
+        days === 1 ? "Ganancia neta (1 día)" : `Ganancia neta (${days} días)`;
+      document.getElementById("sim-total-profit").textContent = fmtMoney(totalProfit);
+    }
+
+    function renderStatsModal() {
+      const listEl = document.getElementById("sim-items-list");
+      if (!listEl) return;
+
+      const customDaysInput = document.getElementById("sim-custom-days");
+      if (customDaysInput) customDaysInput.value = String(state.simDays || 1);
+
+      listEl.innerHTML = state.products
+        .map((p) => {
+          const qty = Math.max(0, parseInt(p.simQty, 10) || 0);
+          const m = getProductMetrics(p);
+          const vLabel = p.variants && p.variants.length ? ` (${p.selectedVariant || p.variants.join(" / ")})` : "";
+          return `
+            <div class="sim-item" data-id="${p.id}">
+              <div class="sim-item-info">
+                <div class="sim-item-name">${p.name}${vLabel}</div>
+                <div class="sim-item-meta">${p.section} • Venta ${fmtMoney(m.price)} • Ganancia/u ${fmtMoney(m.profit)}</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn btn-minus" data-id="${p.id}" aria-label="Restar unidad">−</button>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  inputmode="numeric"
+                  class="qty-input"
+                  data-id="${p.id}"
+                  value="${qty}"
+                  aria-label="Cantidad de ${p.name}"
+                />
+                <button type="button" class="qty-btn btn-plus" data-id="${p.id}" aria-label="Sumar unidad">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll(".btn-minus").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = state.products.find((x) => x.id === btn.dataset.id);
+          if (!p) return;
+          p.simQty = Math.max(0, (parseInt(p.simQty, 10) || 0) - 1);
+          const inp = listEl.querySelector(`.qty-input[data-id="${p.id}"]`);
+          if (inp) inp.value = String(p.simQty);
+          saveState();
+          updateStatsTotals();
+        });
+      });
+
+      listEl.querySelectorAll(".btn-plus").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = state.products.find((x) => x.id === btn.dataset.id);
+          if (!p) return;
+          p.simQty = (parseInt(p.simQty, 10) || 0) + 1;
+          const inp = listEl.querySelector(`.qty-input[data-id="${p.id}"]`);
+          if (inp) inp.value = String(p.simQty);
+          saveState();
+          updateStatsTotals();
+        });
+      });
+
+      // Escritura directa desde teclado sin perder el foco
+      listEl.querySelectorAll(".qty-input").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const p = state.products.find((x) => x.id === inp.dataset.id);
+          if (!p) return;
+          const raw = inp.value.replace(/[^0-9]/g, "");
+          const val = raw === "" ? 0 : parseInt(raw, 10);
+          p.simQty = Number.isFinite(val) && val >= 0 ? val : 0;
+          saveState();
+          updateStatsTotals();
+        });
+        inp.addEventListener("blur", () => {
+          const p = state.products.find((x) => x.id === inp.dataset.id);
+          if (!p) return;
+          inp.value = String(Math.max(0, parseInt(p.simQty, 10) || 0));
+        });
+      });
+
+      updateStatsTotals();
+    }
+
+    document.getElementById("btn-open-stats").addEventListener("click", () => {
+      renderStatsModal();
+      openModal("modal-stats");
+    });
+
+    document.querySelectorAll("#sim-period-buttons [data-days]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = parseInt(btn.dataset.days, 10) || 1;
+        state.simDays = d;
+        document.getElementById("sim-custom-days").value = String(d);
+        document.querySelectorAll("#sim-period-buttons [data-days]").forEach((b) => b.classList.remove("btn-primary"));
+        btn.classList.add("btn-primary");
+        saveState();
+        updateStatsTotals();
+      });
+    });
+
+    document.getElementById("sim-custom-days").addEventListener("input", () => {
+      const d = Math.max(1, parseInt(document.getElementById("sim-custom-days").value, 10) || 1);
+      state.simDays = d;
+      saveState();
+      updateStatsTotals();
+    });
+
+    document.getElementById("btn-sim-zero").addEventListener("click", () => {
+      state.products.forEach((p) => { p.simQty = 0; });
+      saveState();
+      renderStatsModal();
+      showToast("Cantidades en 0");
+    });
+
+    // Modal Fondo
+    document.getElementById("btn-open-bg").addEventListener("click", () => openModal("modal-bg"));
+
+    document.getElementById("veil-range").addEventListener("input", (e) => {
+      const pct = parseInt(e.target.value, 10) || 86;
+      state.veilOpacity = pct / 100;
+      document.getElementById("veil-val").textContent = `${pct}%`;
+      applyBackgroundAndVeil();
+      saveState();
+    });
+
+    document.getElementById("bg-file-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.bgImage = String(reader.result || "");
+        applyBackgroundAndVeil();
+        saveState();
+        showToast("Fondo actualizado");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btn-reset-bg").addEventListener("click", () => {
+      state.bgImage = DEFAULT_BG_IMAGE;
+      state.veilOpacity = 0.86;
+      applyBackgroundAndVeil();
+      saveState();
+      showToast("Fondo predeterminado restaurado");
+    });
+
+    // Respaldo JSON
+    document.getElementById("btn-open-backup").addEventListener("click", () => {
+      document.getElementById("backup-textarea").value = JSON.stringify(
+        { supplies: state.supplies, products: state.products },
+        null,
+        2
+      );
+      openModal("modal-backup");
+    });
+
+    document.getElementById("btn-copy-json").addEventListener("click", async () => {
+      const txt = document.getElementById("backup-textarea").value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("JSON copiado al portapapeles");
+      } catch (_) {
+        showToast("Seleccioná el texto y copialo");
+      }
+    });
+
+    document.getElementById("btn-download-json").addEventListener("click", () => {
+      const txt = JSON.stringify({ supplies: state.supplies, products: state.products }, null, 2);
+      const blob = new Blob([txt], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kiosco_gabi_respaldo.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Respaldo descargado");
+    });
+
+    document.getElementById("btn-import-json").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("backup-textarea").value);
+        if (Array.isArray(parsed.supplies)) state.supplies = parsed.supplies;
+        if (Array.isArray(parsed.products)) state.products = parsed.products;
+        saveState();
+        renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+        closeModal("modal-backup");
+        showToast("Respaldo restaurado con éxito");
+      } catch (err) {
+        showToast("JSON inválido, revisá el formato");
+      }
+    });
+
+    // Búsqueda
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      saveState();
+      renderProducts();
+      renderSupplies();
+    });
+
+    document.getElementById("btn-clear-search").addEventListener("click", () => {
+      state.searchQuery = "";
+      document.getElementById("search-input").value = "";
+      saveState();
+      renderProducts();
+      renderSupplies();
+    });
+
+    // Inicialización
+    document.getElementById("search-input").value = state.searchQuery || "";
+    renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+  </script>
+</body>
+</html>

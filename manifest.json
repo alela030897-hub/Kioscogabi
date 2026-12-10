@@ -1,0 +1,17 @@
+{
+  "name": "Kiosco Gabi — Insumos y Ganancias",
+  "short_name": "Kiosco Gabi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e11d48",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./fondo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
